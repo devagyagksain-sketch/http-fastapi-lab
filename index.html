@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="updateNote()">Send PUT Request</button>
+  <script>
+    async function updateNote() {
+      const res = await fetch("http://127.0.0.1:8000/notes/1", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer secret-token"
+        },
+        body: JSON.stringify({ text: "updated from browser" })
+      });
+      console.log("Status:", res.status, await res.json());
+    }
+  </script>
+</body>
+</html>
